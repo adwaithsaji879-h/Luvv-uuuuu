@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at bottom, #02010a, #000000);
+  font-family: Arial, sans-serif;
+}
+
+/* Name */
+.title {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  text-align: center;
+  color: #ff0000;
+  font-size: 38px;
+  text-shadow: 0 0 10px #ff0000,
+               0 0 25px #ff4d4d,
+               0 0 45px #ff8080;
+  z-index: 2;
+  animation: glowText 2s infinite alternate;
+}
+
+/* Tap text */
+.tap {
+  position: absolute;
+  bottom: 18%;
+  width: 100%;
+  text-align: center;
+  color: #aaa;
+  font-size: 18px;
+  z-index: 2;
+}
+
+/* Message box */
+.message {
+  display: none;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  text-align: center;
+  font-size: 24px;
+  color: #ff0000;
+  padding: 20px;
+  border-radius: 22px;
+  border: 2px solid #ff0000;
+  box-shadow: 0 0 15px #ff0000,
+              0 0 30px #ff4d4d,
+              0 0 50px #ff8080;
+  z-index: 2;
+  animation: sparkle 2s infinite alternate;
+}
+
+/* Glow animations */
+@keyframes glowText {
+  from {
+    text-shadow: 0 0 8px #ff0000, 0 0 20px #ff4d4d;
+  }
+  to {
+    text-shadow: 0 0 20px #ff4d4d, 0 0 45px #ff8080;
+  }
+}
+
+@keyframes sparkle {
+  from {
+    box-shadow: 0 0 10px #ff0000, 0 0 25px #ff4d4d;
+  }
+  to {
+    box-shadow: 0 0 25px #ff4d4d, 0 0 55px #ff8080;
+  }
+}
+
+/* Falling emojis */
+.fall {
+  position: absolute;
+  top: -40px;
+  font-size: 26px;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1.2s ease-out forwards;
+  z-index: 3;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(18); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">ENIK ISHTATTOO AMMUU🥹😘💓❤️</div>
+<div class="tap">Tap anywhere 💖</div>
+<div class="message">luvv uuu💓😘🥹💌</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9f78f2c6b2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const items = ["❤️","✨","🌸","💖","💕","💘","🌹","💞","💫","🥰"];
+
+function createItem() {
+  const el = document.createElement("div");
+  el.className = "fall";
+  el.innerText = items[Math.floor(Math.random() * items.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (3 + Math.random() * 4) + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+setInterval(createItem, 300);
+
+function firework(x, y) {
+  for (let i = 0; i < 12; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = x + Math.random()*120 - 60 + "px";
+    fw.style.top = y + Math.random()*120 - 60 + "px";
+    fw.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+}
+
+let activated = false;
+
+document.body.addEventListener("click", (e) => {
+  if (!activated) {
+    activated = true;
+    document.querySelector(".message").style.display = "block";
+    document.querySelector(".tap").style.display = "none";
+    document.getElementById("music").play();
+  }
+  firework(e.clientX, e.clientY);
+});
+</script>
+
+</body>
+</html>
